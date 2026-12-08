@@ -1,0 +1,26 @@
+### Create an order
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "customerId": "customer-123",
+  "items": [
+    { "sku": "KB-0042", "quantity": 2, "unitPriceCents": 4990 },
+    { "sku": "MOUSE-7", "quantity": 1, "unitPriceCents": 12900 }
+  ]
+}
+
+### List pending orders
+GET http://localhost:3000/orders?status=pending&limit=10
+
+### Confirm (replace the id)
+POST http://localhost:3000/orders/REPLACE-ID/confirm
+
+### Cancel (replace the id)
+POST http://localhost:3000/orders/REPLACE-ID/cancel
+Content-Type: application/json
+
+{ "reason": "customer changed their mind" }
+
+### Readiness
+GET http://localhost:3000/health/ready
